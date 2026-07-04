@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World API</title>
+  </head>
+  <body>
+    <h1>Hello World API</h1>
+    <p id="message">APIを呼び出しています...</p>
+
+    <script>
+      fetch("/api/")
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          return response.json();
+        })
+        .then((message) => {
+          document.querySelector("#message").textContent = message;
+        })
+        .catch((error) => {
+          document.querySelector("#message").textContent =
+            `APIの呼び出しに失敗しました: ${error.message}`;
+        });
+    </script>
+  </body>
+</html>
